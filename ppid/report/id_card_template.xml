@@ -1,0 +1,59 @@
+<odoo>
+    <!-- QWeb Template -->
+  <template id="report_id_card_template">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+
+        <!-- FRONT SIDE -->
+        <main class="id-card-front"
+              style="width:85.6mm; height:54mm; border:1px solid #000;
+                     border-radius:4px; padding:5px; margin:0 auto;
+                     display:block; position:relative; font-size:9pt;
+                     overflow:hidden; page-break-after:always;">
+
+          <h4 style="margin:0; text-align:center; font-size:10pt;">
+            Personal ID Card
+          </h4>
+
+          <div style="margin-top:25mm; margin-left:6px; text-align:left;">
+            <p><strong>First Name:</strong> <t t-esc="doc.first_name"/></p>
+            <p><strong>Last Name:</strong> <t t-esc="doc.last_name"/></p>
+            <p><strong>Gender:</strong> <t t-esc="doc.gender"/></p>
+            <p><strong>DOB:</strong> <t t-esc="doc.date_of_birth"/></p>
+          </div>
+        </main>
+
+        <!-- BACK SIDE -->
+        <main class="id-card-back"
+              style="width:85.6mm; height:54mm; border:1px solid #000;
+                     border-radius:4px; padding:5px; margin:0 auto;
+                     font-size:9pt; display:block; page-break-after:always;">
+          <h4 style="text-align:center; font-size:10pt;">Back Side</h4>
+
+          <p style="font-size:8pt; margin:5px;">
+            ID Card Details (Back Side)
+          </p>
+
+          <p style="font-size:8pt; margin:10px 5px;">
+            This card belongs to:
+          </p>
+
+          <div style="text-align:center; font-size:7pt; margin-top:5px;">
+            <p>Signature: __________________</p>
+          </div>
+        </main>
+
+      </t>
+    </t>
+  </template>
+
+    <!-- Report Action -->
+    <record id="action_ppid_id_card_report" model="ir.actions.report">
+        <field name="name">ID Card</field>
+        <field name="model">ppid.idsystem</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ppid.report_id_card_template</field>
+        <field name="report_file">ppid.report_id_card_template</field>
+        <field name="paperformat_id" ref="ppid.paperformat_idcard"/>
+    </record>
+</odoo>

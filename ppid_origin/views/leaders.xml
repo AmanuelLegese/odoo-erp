@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================= -->
+    <!-- Form View -->
+    <!-- ========================= -->
+    <record id="view_pp_leaders_form" model="ir.ui.view">
+        <field name="name">pp.leaders.form</field>
+        <field name="model">pp.leaders</field>
+        <field name="arch" type="xml">
+            <form string="የአመራር መረጃ ይመዝግቡ">
+                <header>
+                    <button name="%(ppid_origin.report_id_card_leaders)d" string="Generate ID Card" type="action" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <notebook>
+
+                        <page string="የግል መረጃ">
+                            <group col="3">
+                                <field name="image" widget="image" class="oe_avatar"/>
+                            </group>
+
+                            <group col="3">
+                                <field name="unique_id" readonly="1"/>
+                                <field name="db_language"/>
+                                <field name="sur_name"/>
+                                <field name="translated_title" readonly="1"/>
+                                <field name="first_name"/>
+                                <field name="middle_name"/>
+                                <field name="last_name"/>
+                                <field name="sex"/>
+                                <field name="translated_gender" readonly="1"/>
+                                <field name="date_of_birth"/>
+                                <field name="ethiopian_date_of_birth" readonly="1"/>
+                                <field name="age" readonly="1"/>
+                                <field name="health_status"/>
+                                <field name="email"/>
+                                <field name="phone_number"/>
+                            </group>
+                        </page>
+
+                        <page string="የትምህርት መረጃ">
+                            <group col="3">
+                                <field name="education"/>
+                                <field name="field_of_study"/>
+                                <field name="work_place"/>
+                                <field name="resp_in_gov"/>
+                                <field name="resp_in_gov_translated"/>
+                                <field name="expert_experience"/>
+                                <field name="leader_experience"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Tree View -->
+    <!-- ========================= -->
+    <record id="view_pp_leaders_tree" model="ir.ui.view">
+        <field name="name">pp.leaders.tree</field>
+        <field name="model">pp.leaders</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="unique_id"/>
+                <field name="image" widget="image"/>
+                <field name="first_name"/>
+                <field name="middle_name"/>
+                <field name="last_name"/>
+                <field name="sex"/>
+                <field name="age"/>
+                <field name="email"/>
+                <field name="phone_number"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Kanban View -->
+    <!-- ========================= -->
+    <record id="view_pp_leaders_kanban" model="ir.ui.view">
+        <field name="name">pp.leaders.kanban</field>
+        <field name="model">pp.leaders</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="image"/>
+                <field name="first_name"/>
+                <field name="middle_name"/>
+                <field name="last_name"/>
+                <field name="email"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <field name="image" widget="background_image"/>
+                            <strong>
+                                <field name="first_name"/>
+                                <t> </t>
+                                <field name="middle_name"/>
+                                <t> </t>
+                                <field name="last_name"/>
+                            </strong>
+                            <div>
+                                <field name="email"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Search View -->
+    <!-- ========================= -->
+    <record id="view_pp_leaders_search" model="ir.ui.view">
+        <field name="name">pp.leaders.search</field>
+        <field name="model">pp.leaders</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="first_name"/>
+                <field name="middle_name"/>
+                <field name="last_name"/>
+                <field name="sex"/>
+                <field name="phone_number"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Graph View -->
+    <!-- ========================= -->
+    <record id="view_pp_leaders_graph" model="ir.ui.view">
+        <field name="name">pp.leaders.graph</field>
+        <field name="model">pp.leaders</field>
+        <field name="arch" type="xml">
+            <graph type="line">
+                <field name="membership_year" interval="month"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Pivot View -->
+    <!-- ========================= -->
+    <record id="view_pp_leaders_pivot" model="ir.ui.view">
+        <field name="name">pp.leaders.pivot</field>
+        <field name="model">pp.leaders</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="membership_year" interval="month" type="row"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Action -->
+    <!-- ========================= -->
+    <record id="action_pp_leaders" model="ir.actions.act_window">
+        <field name="name">የአመራር መረጃ</field>
+        <field name="res_model">pp.leaders</field>
+        <field name="view_mode">kanban,list,form,graph,pivot</field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Menus -->
+    <!-- ========================= -->
+    <menuitem id="menu_leaders_root" name="Leaders" sequence="10"/>
+
+    <menuitem id="menu_leaders"
+              name="የአመራር መረጃ"
+              parent="menu_leaders_root"
+              action="action_pp_leaders"
+              sequence="20"/>
+
+</odoo>

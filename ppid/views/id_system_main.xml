@@ -1,0 +1,82 @@
+<odoo>
+    <record id="view_ppid_idsystem_form" model="ir.ui.view">
+        <field name="name">ppid.idsystem.form</field>
+        <field name="model">ppid.idsystem</field>
+        <field name="arch" type="xml">
+            <form string="ID System">
+                <header>
+                    <button name="action_ref"
+                            string="Print ID Card"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_id"
+                            type="object"
+                            string="ID Generate"
+                            class="btn btn-info"/>
+                    <button name="action_soft_delete"
+                            type="object"
+                            string="Archive"
+                            class="btn btn-secondary"/>
+                    <button name="action_restore"
+                            type="object"
+                            string="Restore"
+                            class="btn btn-success"/>
+                    <button name="action_delete"
+                            type="object"
+                            string="Delete"
+                            class="btn btn-danger"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="first_name"/>
+                        <field name="last_name"/>
+                        <field name="date_of_birth"/>
+                        <field name="gender"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<record id="view_ppid_idsystem_list" model="ir.ui.view">
+    <field name="name">ppid.idsystem.list</field>
+    <field name="model">ppid.idsystem</field>
+    <field name="arch" type="xml">
+        <list string="ID System">
+            <field name="first_name"/>
+            <field name="last_name"/>
+            <field name="date_of_birth"/>
+        </list>
+    </field>
+</record>
+
+
+
+    <record id="view_ppid_idsystem_search" model="ir.ui.view">
+        <field name="name">ppid.idsystem.search</field>
+        <field name="model">ppid.idsystem</field>
+        <field name="arch" type="xml">
+            <search string="Search ID System">
+                <field name="first_name"/>
+                <field name="last_name"/>
+                <field name="date_of_birth"/>
+                <field name="gender"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action to open ID System list and form views -->
+    <record id="action_ppid_idsystem" model="ir.actions.act_window">
+        <field name="name">ID System</field>
+        <field name="res_model">ppid.idsystem</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Menu -->
+    <menuitem id="menu_ppid_idsystem_root" name="PPID"/>
+    <menuitem id="menu_ppid_idsystem" name="ID System"
+              parent="menu_ppid_idsystem_root"
+              action="action_ppid_idsystem"/>
+</odoo>

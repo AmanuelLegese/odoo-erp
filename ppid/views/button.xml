@@ -1,0 +1,22 @@
+<odoo>
+    <!-- Server actions -->
+    <record id="action_ppid_print_id_card" model="ir.actions.server">
+        <field name="name">Print ID Card</field>
+        <field name="model_id" ref="model_ppid_idsystem"/>
+        <field name="binding_model_id" ref="model_ppid_idsystem"/>
+        <field name="state">code</field>
+        <field name="code">
+action = records.action_ref()
+        </field>
+    </record>
+
+    <record id="action_ppid_generate_id" model="ir.actions.server">
+        <field name="name">Generate ID</field>
+        <field name="model_id" ref="model_ppid_idsystem"/>
+        <field name="binding_model_id" ref="model_ppid_idsystem"/>
+        <field name="state">code</field>
+        <field name="code">
+action = records.action_g()
+        </field>
+    </record>
+</odoo>

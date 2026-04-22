@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="id_card_paper_format" model="report.paperformat">
+            <field name="name">PVC ID Card Paper Format</field>
+            <field name="default" eval="False"/>
+            <field name="format">custom</field>
+            <field name="page_width">86</field>      <!-- Width in mm (Standard PVC ID card size) -->
+            <field name="page_height">50</field>     <!-- Height in mm -->
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">0</field>
+            <field name="dpi">600</field>            <!-- High print quality (300 DPI) -->
+        </record>
+
+        <!-- Define Report Action (ID Card for ppid.idsystem) -->
+        <record id="report_id_card" model="ir.actions.report">
+            <field name="name">Print ID Card</field>
+            <field name="model">ppid.idsystem</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ppid_origin.print_id_card_system</field>
+            <field name="report_file">ppid_origin.print_id_card_system</field>
+            <field name="print_report_name">'ID Card - %s' % (object.first_name or '').replace('/', '')</field>
+            <field name="binding_model_id" ref="model_ppid_idsystem"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="id_card_paper_format"/>
+        </record>
+
+        <!-- Leaders Report Action -->
+        <record id="report_id_card_leaders" model="ir.actions.report">
+            <field name="name">Print ID Card</field>
+            <field name="model">pp.leaders</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ppid_origin.print_id_card</field>
+            <field name="report_file">ppid_origin.print_id_card</field>
+            <field name="print_report_name">'ID Card - %s' % (object.first_name or '').replace('/', '')</field>
+            <field name="binding_model_id" ref="model_pp_leaders"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="id_card_paper_format"/>
+        </record>
+
+        <!-- Define Tree View with Print Button -->
+        <record id="view_ppid_idsystem_tree" model="ir.ui.view">
+            <field name="name">ppid.idsystem.tree</field>
+            <field name="model">ppid.idsystem</field>
+            <field name="arch" type="xml">
+                <list>
+                    <button name="%(report_id_card)d" type="action" string="Print ID Card" class="btn-primary" invisible="['|', ('printed_status', '=', 'printed')]"/>
+                    <field name="unique_id"/>
+                    <field name="sur_name"/>
+                    <field name="first_name"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Parent Menu -->
+        <record id="menu_identification" model="ir.ui.menu">
+            <field name="name">ዲጂታል መታወቂያ (Digital ID)</field>
+            <field name="sequence">25</field>
+        </record>
+
+        <!-- Submenu: Lost IDs -->
+        <record id="menu_lost_id_form_main" model="ir.ui.menu">
+            <field name="name">የጠፋ መታወቂያ ፎርም (Lost ID Form)</field>
+            <field name="parent_id" ref="menu_identification"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Action: Mark as Printed -->
+        <record id="action_mark_printed" model="ir.actions.server">
+            <field name="name">Mark as Printed</field>
+            <field name="model_id" ref="model_ppid_idsystem"/>
+            <field name="state">code</field>
+            <field name="code">model.mark_as_printed()</field>
+        </record>
+
+        <!-- Action Window: ID Reports -->
+        <record id="action_report_id_card" model="ir.actions.act_window">
+            <field name="name">ID Card Reports</field>
+            <field name="res_model">ppid.idsystem</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+        </record>
+    </data>
+</odoo>

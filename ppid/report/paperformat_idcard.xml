@@ -1,0 +1,21 @@
+<odoo>
+  <record id="paperformat_idcard" model="report.paperformat">
+    <field name="name">ID Card Format</field>
+    <field name="default" eval="False"/>
+    <field name="format">custom</field>
+
+    <!-- ID Card Standard Size (rounded to nearest mm) -->
+    <field name="page_height">54</field>   <!-- Height in mm -->
+    <field name="page_width">86</field>    <!-- Width in mm -->
+
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">2</field>
+    <field name="margin_bottom">2</field>
+    <field name="margin_left">2</field>
+    <field name="margin_right">2</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">90</field>
+  </record>
+</odoo>
+

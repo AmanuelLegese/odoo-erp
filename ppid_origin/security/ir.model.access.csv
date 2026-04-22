@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+Leaders.access_pp_leaders,access_pp_leaders,model_pp_leaders,base.group_user,1,1,1,1
+
+access_ppid_idsystem,model_ppid_idsystem,model_ppid_idsystem,base.group_user,1,1,1,1
+
+access_pp_leader_work_exp_admin,pp.leader.work_experience.admin,model_pp_leader_work_experience,base.group_system,1,1,1,1
+access_pp_leader_work_exp_user,pp.leader.work_experience.user,model_pp_leader_work_experience,base.group_user,1,1,1,1
+

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================= -->
+    <!-- Module Categories -->
+    <!-- ========================= -->
+
+    <!-- Leaders and Membership Category -->
+    <!-- <record model="ir.module.category" id="module_category_leader_management">
+        <field name="name">Leaders and Membership</field>
+        <field name="description">Leaders and membership-related groups</field>
+    </record> -->
+
+    <!-- Language Roles Category -->
+    <!-- <record model="ir.module.category" id="module_category_language_roles">
+        <field name="name">Language Roles</field>
+        <field name="description">Groups for setting specific language roles for ID management</field>
+    </record> -->
+
+
+    <!-- ========================= -->
+    <!-- Groups: Leader Management -->
+    <!-- ========================= -->
+
+    
+
+    <!-- ========================= -->
+    <!-- Access Control Lists (ACLs) -->
+    <!-- ========================= -->
+
+    <!-- Leaders Data Encoder -->
+    <!-- <record id="access_leader_management_dataencoder" model="ir.model.access">
+        <field name="name">Leader Management Data Encoder Access</field>
+        <field name="model_id" ref="model_pp_leaders"/>
+        <field name="group_id" ref="group_leaders_dataencoder"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record> -->
+
+    <!-- Leaders Transfer Handler -->
+    <!-- <record id="access_leader_management_transferhandler" model="ir.model.access">
+        <field name="name">Leader Management Transfer Handler Access</field>
+        <field name="model_id" ref="model_pp_leaders"/>
+        <field name="group_id" ref="group_leaders_transferhandler"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record> -->
+
+    <!-- Digital ID Access -->
+    <!-- <record id="digital_id_access_rights" model="ir.model.access">
+        <field name="name">Digital ID Access Rights</field>
+        <field name="model_id" ref="model_digital_id"/>
+        <field name="group_id" ref="digital_id_group_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record> -->
+
+    <!-- PPID ID System -->
+    <!-- <record id="ppid_idsystem_access" model="ir.model.access">
+        <field name="name">PPID ID System Access</field>
+        <field name="model_id" ref="model_ppid_idsystem"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record> -->
+
+
+    <!-- ========================= -->
+    <!-- Record Rules -->
+    <!-- ========================= -->
+<!--  <record id="leaders_multi_company_rule" model="ir.rule">
+        <field name="name">Leaders Multi Company Rule</field>
+        <field name="model_id" ref="model_pp_leaders"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="members_multi_company_rule" model="ir.rule">
+        <field name="name">Members Multi Company Rule</field>
+        <field name="model_id" ref="model_pp_members"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="pp_inspections_rule" model="ir.rule">
+        <field name="name">Inspection and Commission Rule</field>
+        <field name="model_id" ref="model_pp_inspections"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record> -->
+
+</odoo> 

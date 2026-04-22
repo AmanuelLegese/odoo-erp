@@ -1,0 +1,7 @@
+<odoo>
+    <!-- Ensure an external id exists for the model so security CSV can reference it -->
+    <record id="model_ppid_idsystem" model="ir.model">
+        <field name="name">ID System</field>
+        <field name="model">ppid.idsystem</field>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ppid_idsystem_user,idsystem User,model_ppid_idsystem,base.group_user,1,0,0,0
+access_ppid_idsystem_manager,idsystem Manager,model_ppid_idsystem,base.group_system,1,1,1,1
